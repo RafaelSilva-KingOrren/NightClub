@@ -1,0 +1,19 @@
+Planificación de estructura de proyecto FullStack.
+Planificación de estructura de base de datos.
+
+Requisitos de proyecto gestión de turnos:
+1. Como usuario invitado quiero poder registrarme y crear una nueva cuenta.
+2. Como usuario registrado quiero poder iniciar sesion con mis credenciales previamente establecidas.
+3. Como usuario registrado quiero poder reservar/agendar un turno en una fecha y hora determinados para asistir a 'x' cosa en 'x' lugar.
+4.Los turnos no se pueden agendar en fines de semana, y en horarios que no opere el sitio.
+5. Como usuario registrado quiero poder cerrar sesión cuando no seguiré usando la plataforma.
+6.Los turnos agendados deben poder ser cancelados por el usuario, hasta el día anterior al día de la reserva. (no hay función de reprogramar)
+
+
+
+No es requisito:
+5. Como usuario poder ver/consultar historial de turnos.
+6.
+7.
+
+
