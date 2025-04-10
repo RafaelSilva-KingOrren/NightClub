@@ -1,7 +1,7 @@
 "use strict";
 //Importamos la interface de ./interface que es nuestro constructor de usuarios. y a su vez importamos su data transfer object (línea 5 y 6)
 //Creamos en una constante el arreglo de usuarios vacío que es donde almacenaremos por ahora los usuarios a falta de una base de datos. (línea 8) y una constante para el conteo de ids (línea 10)   
-//Exportamos nuestros funciones de servicios para su uso en ./controllers (línea 14 en adelante)
+//Exportamos nuestras funciones de servicios para su uso en ./controllers (línea 14 en adelante)
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -12,7 +12,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.putAppointmentService = exports.postNewAppointmentService = exports.getIdAppointmentService = exports.getAppointmentService = exports.deleteUserService = exports.postLoginService = exports.getIdService = exports.getUserService = exports.createUserService = void 0;
+exports.deleteUserService = exports.postLoginService = exports.getIdService = exports.getUserService = exports.createUserService = void 0;
 const usuarios = [];
 let id = 1;
 //Users
@@ -22,8 +22,9 @@ const createUserService = (userData) => __awaiter(void 0, void 0, void 0, functi
         id: id++,
         name: userData.name,
         email: userData.email,
-        password: userData.password,
-        cita: userData.cita
+        birthdate: userData.birthdate,
+        nDni: userData.nDni,
+        credentialsId: userData.credentialsId,
     };
     usuarios.push(newUser);
     return newUser;
@@ -56,19 +57,3 @@ const deleteUserService = (id) => __awaiter(void 0, void 0, void 0, function* ()
     }
 });
 exports.deleteUserService = deleteUserService;
-//Obtener el listado de todos los turnos de todos los usuarios.
-const getAppointmentService = (id) => __awaiter(void 0, void 0, void 0, function* () {
-});
-exports.getAppointmentService = getAppointmentService;
-//Obtener el detalle de un turno específico.
-const getIdAppointmentService = (id) => __awaiter(void 0, void 0, void 0, function* () {
-});
-exports.getIdAppointmentService = getIdAppointmentService;
-//Agendar un nuevo turno.
-const postNewAppointmentService = (id) => __awaiter(void 0, void 0, void 0, function* () {
-});
-exports.postNewAppointmentService = postNewAppointmentService;
-//Cambiar el estatus de un turno a “cancelled”.
-const putAppointmentService = (id) => __awaiter(void 0, void 0, void 0, function* () {
-});
-exports.putAppointmentService = putAppointmentService;

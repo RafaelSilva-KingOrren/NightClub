@@ -6,15 +6,15 @@
 
 
 import { Request, Response } from "express"
-import {getUserService, createUserService, deleteUserService, getIdService, postLoginService, getAppointmentService, getIdAppointmentService, postNewAppointmentService, putAppointmentService} from "../services/userService" 
-import IUser from "../interface/interface"
+import {getUserService, createUserService, deleteUserService, getIdService, postLoginService,} from "../services/userService" 
+import {IUser} from "../interface/interface"
 
 
 //Users
     //Registro de un nuevo usuario.
 export const createUserController = async (req:Request , res:Response) => {
-    const {name, email, password, cita} = req.body;
-    const newUser: IUser = await createUserService({name, email, password, cita});
+    const {name, email, birthdate,nDni, credentialsId} = req.body;
+    const newUser: IUser = await createUserService({name, email, birthdate, nDni, credentialsId});
     res.status(201).json(newUser);
 }
     //Obtener el listado de todos los usuarios.

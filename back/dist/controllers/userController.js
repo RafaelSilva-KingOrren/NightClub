@@ -18,8 +18,8 @@ const userService_1 = require("../services/userService");
 //Users
 //Registro de un nuevo usuario.
 const createUserController = (req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { name, email, password, cita } = req.body;
-    const newUser = yield (0, userService_1.createUserService)({ name, email, password, cita });
+    const { name, email, birthdate, nDni, credentialsId } = req.body;
+    const newUser = yield (0, userService_1.createUserService)({ name, email, birthdate, nDni, credentialsId });
     res.status(201).json(newUser);
 });
 exports.createUserController = createUserController;

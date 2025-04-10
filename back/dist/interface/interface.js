@@ -1,3 +1,3 @@
 "use strict";
-//Creamos una interace para la base de datos de usuarios y se exporta para recibirlos en el Service. (línea 3 y 11)
+//Creamos una interface para la base de datos de usuarios, turnos y credenciales después se exporta para recibirlos en el Service.
 Object.defineProperty(exports, "__esModule", { value: true });

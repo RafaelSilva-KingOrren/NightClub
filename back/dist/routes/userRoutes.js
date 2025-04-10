@@ -1,7 +1,7 @@
 "use strict";
 //Importamos de la librería "@types/express" la función/Interfaz(como un constructor): "Router" para crear las rutas y a su vez exportamos nuestro router definido. (línea 6 y 26)    
 //Importamos los controladores de ./controllers para que el enrutado haga su trabajo con ellos (línea 7, 13 en adelante)
-//Creamos una constante donde guardaremos nuestras rutas en este caso las rutas de usuarios "routerUser" (línea 9)
+//Creamos una constante donde guardaremos nuestras rutas en este caso las rutas de usuarios "routerUser" y lo exportamos (línea 9 y 26)
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const userController_1 = require("../controllers/userController");

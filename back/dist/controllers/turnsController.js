@@ -1,6 +1,6 @@
 "use strict";
 //Importamos las funciones request y response de la librería express (línea 8)
-//Importamos los servicios de ./services para que nuestros controladores los utilicen (línea 9)
+//Importamos los servicios de ./services ./turnServices para que nuestros controladores los utilicen (línea 9)
 //Importamos la interface de ./interface que es nuestro constructor de usuarios (línea 10)
 //Exportamos todas nuestras funciones de controladores para que los utilice el enrutado. (línea 15 en adelante)
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {

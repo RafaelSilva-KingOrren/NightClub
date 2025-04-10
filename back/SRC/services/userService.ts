@@ -1,8 +1,8 @@
 //Importamos la interface de ./interface que es nuestro constructor de usuarios. y a su vez importamos su data transfer object (línea 5 y 6)
 //Creamos en una constante el arreglo de usuarios vacío que es donde almacenaremos por ahora los usuarios a falta de una base de datos. (línea 8) y una constante para el conteo de ids (línea 10)   
-//Exportamos nuestros funciones de servicios para su uso en ./controllers (línea 14 en adelante)
+//Exportamos nuestras funciones de servicios para su uso en ./controllers (línea 14 en adelante)
 
-import IUser from "../interface/interface";
+import {IUser} from "../interface/interface";
 import IUserDto from "../dto/userDto";
 
 const usuarios: IUser[] = []
@@ -16,8 +16,9 @@ export const createUserService = async ( userData : IUserDto): Promise<IUser> =>
         id: id++,
         name: userData.name,
         email: userData.email,
-        password: userData.password,
-        cita: userData.cita
+        birthdate: userData.birthdate,
+        nDni: userData.nDni,
+        credentialsId: userData.credentialsId,
     }
     usuarios.push(newUser)
     return newUser
@@ -45,15 +46,4 @@ export const deleteUserService = async (id:number): Promise<IUser[] | string> =>
     return "Usuario no encontrado";
     }
 }
-    //Obtener el listado de todos los turnos de todos los usuarios.
-export const getAppointmentService = async (id:number)=> {
-}
-    //Obtener el detalle de un turno específico.
-export const getIdAppointmentService = async (id:number)=> {
-}
-    //Agendar un nuevo turno.
-export const postNewAppointmentService = async (id:number)=> {
-}
-    //Cambiar el estatus de un turno a “cancelled”.
-export const putAppointmentService = async (id:number)=> {
-}
+    

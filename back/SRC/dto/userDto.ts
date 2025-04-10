@@ -3,8 +3,9 @@
 interface IUserDto {
     name: string;
     email: string;
-    password: string;
-    cita: boolean;
+    birthdate: string;
+    nDni: string;
+    credentialsId: string;
 }
 
 export default IUserDto;
