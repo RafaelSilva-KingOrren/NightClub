@@ -1,5 +1,5 @@
 export interface AppointmentRegisterDTO{
-    fecha: string;
-    hora: string;
-    estado: string;
+    date: Date;
+    time: string;
+    userId: number
 }

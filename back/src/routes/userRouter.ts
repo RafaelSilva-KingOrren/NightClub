@@ -6,7 +6,7 @@
 
 import { Request, Response, Router } from "express";
 import { getUsersController, getUserByIdController, registerUserController, loginUserController } from "../controllers/userControllers";
-import { UserRegisterDTO, UserLoginDTO } from "../dtos/userDTO";
+import { UserRegisterDTO, UserLoginDTO } from "../dtos/UserDTO";
 const userRouter: Router = Router();
 
 userRouter.get("/", (req: Request, res: Response): Promise<void> => getUsersController(req, res));

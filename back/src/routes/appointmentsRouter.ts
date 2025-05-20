@@ -1,5 +1,5 @@
 import { Request, Response, Router } from "express";
-import { AppointmentRegisterDTO } from "../dtos/appointmentsDTO";
+import { AppointmentRegisterDTO } from "../dtos/AppointmentsDTO";
 import { getAppointmentsController, getAppointmentsByIdController, registerAppointmentsController, cancelStatusAppointmentsController } from "../controllers/appointmentsController";
 
 const   appointmentsRouter: Router = Router();

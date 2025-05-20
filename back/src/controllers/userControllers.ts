@@ -1,13 +1,15 @@
 import { Request, Response } from "express";
-import { UserRegisterDTO, UserLoginDTO } from "../dtos/userDTO";
+import { UserRegisterDTO, UserLoginDTO, UserDTO } from "../dtos/UserDTO";
+import { getUserByIdService, getUserService, registerUserService } from "../service/userService";
+import { IUser } from "../interfaces/UserInterface";
 
 export const getUsersController = async (req: Request, res: Response): Promise<void> =>{
 
     try{
-    //    await getUsersService()
+       const users: UserDTO[] = await getUserService() 
        res.status(200).json({
            msg:"Obtener todos los usuarios",
-           data: [] 
+           data: users 
         })
     }catch(error){
        res.status(500).json({
@@ -20,10 +22,10 @@ export const getUsersController = async (req: Request, res: Response): Promise<v
 export const getUserByIdController = async (req: Request<{ id:string }>, res: Response): Promise<void> =>{
 
     try{
-    //    await getUserByIdService()
+       const userFound: UserDTO | undefined = await getUserByIdService(parseInt(req.params.id))
        res.status(200).json({
            msg:"Obtener usuario por id",
-           data: req.params.id
+           data: userFound
         })
     }catch(error){
        res.status(500).json({
@@ -35,10 +37,10 @@ export const getUserByIdController = async (req: Request<{ id:string }>, res: Re
 
 export const registerUserController = async (req: Request< unknown, unknown, UserRegisterDTO >, res: Response): Promise<void> =>{
     try{
-    //    await registerUserService(req.body)
+       const newUser: IUser = await registerUserService(req.body)
        res.status(200).json({
            msg:"Crear un usuario",
-           data: req.body
+           data: newUser
         })
     }catch(error){
        res.status(500).json({
