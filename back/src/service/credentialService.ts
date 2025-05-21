@@ -1,8 +1,6 @@
-import { ICredential } from "../interfaces/CredentialInterface"
+import { credentialModel } from "../config/data-source";
+import { Credential } from "../entities/Credential.entity";
 
-const credentials: ICredential[] = []
-
-let identificador:number = 1
 
 const crypPass = async (text:string):Promise<string> => {
     const encoder = new TextEncoder();
@@ -13,29 +11,31 @@ const crypPass = async (text:string):Promise<string> => {
     return hashHex
 }
 
-const checkUserExist = (username:string):void => {
-    const usernameFound: ICredential | undefined = credentials.find(credential => credential.username === username)
-    if(usernameFound) throw Error("El usuario ya existe")
+export const checkUserExist = async (username: string): Promise<void> => {
+    const usernameFound: Credential | null = await credentialModel.findOne({where: {username}})
+    if(usernameFound) throw Error(`El usuario ${username} ya existe, intente con otro`)
 }
 
 export const checkUserCredentials = async (username:string, password:string) => {
-    const usernameFound: ICredential | undefined = credentials.find(credential => credential.username === username)
+    const usernameFound: Credential | null = await credentialModel.findOne({where: {username}})
+    
     const cryptPassword = await crypPass(password)
-    return usernameFound?.password === cryptPassword ? usernameFound.id : undefined
+    if(usernameFound?.password === cryptPassword) return usernameFound.id
+    else throw Error("Las credenciales no son correctas")
 
 } 
 
-export const getCredentialService = async (username: string, password: string):Promise<number> => {
-    checkUserExist(username)
+export const getCredentialService = async (username: string, password: string):Promise<Credential> => {
+    await checkUserExist(username)
+
     const cryptPassword = await crypPass(password)
-    const credential: ICredential = {
-        id: identificador,
-        username: username,
-        password: cryptPassword 
-    }
-    credentials.push(credential)
-    identificador++
-    return credential.id
+    const newCredential =  credentialModel.create({
+        username,
+        password: cryptPassword
+    })
+
+    const credentialSave = await credentialModel.save(newCredential)
+    return credentialSave
 }
 
 

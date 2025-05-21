@@ -1,37 +1,39 @@
 import { UserDTO, UserRegisterDTO } from "../dtos/UserDTO";
-import { IUser } from "../interfaces/UserInterface";
+import { User } from "../entities/User.entity";
 import { getCredentialService } from "./credentialService";
+import { userModel } from "../config/data-source";
+import { Credential } from "../entities/Credential.entity";
 
-const users: IUser[] = []
 
-let identificador: number = 1
 
 export const getUserService = async (): Promise<UserDTO[]> => {
-    return users.map( user => {
-        return {
-            id: user.id,
-            name: user.name,
-            email: user.email
-        }
-    })
+    const users: User[] = await userModel.find()
+
+    return users
 }
 
 export const getUserByIdService = async (id: number): Promise<UserDTO | undefined> => {
-    const userFound = users.find(user => user.id === id)
+ const userFound: User | null = await userModel.findOne({
+    where:{
+        id: id
+    },
+    relations: ["credentials"]
+ })
     if (!userFound) throw Error (`El usuario con id: ${id}, no existe o no fue encontrado`)
     return userFound
 }
 
-export const registerUserService = async (user: UserRegisterDTO) => {
-    const credentialId: number = await getCredentialService(user.username, user.password)
-    const newUser: IUser = {
-        id: identificador++,
+export const registerUserService = async (user: UserRegisterDTO): Promise<User> => {
+    const credentialId: Credential = await getCredentialService(user.username, user.password)
+    const newUser = userModel.create({
         name: user.name,
         email: user.email,
         birthdate: new Date (user.birthdate),
         nDni: user.nDni,
-        credentialId: credentialId
-    }
-    users.push(newUser)
+        credentials: credentialId
+    })
+
+    await userModel.save(newUser)
     return newUser
+    
 }

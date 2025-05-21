@@ -1,9 +1,17 @@
-//El propósito de este archivo es levantar o iniciar el servidor una vez que este armado en el server.ts
-//Se importan tanto el puerto como el servidor ya armado. (línea 6 a 7)
-
-
-
-import { PORT } from "./config/envs";
+import { config } from "./config/envs";
 import  server  from "./server";
+import { AppDataSource } from "./config/data-source";   
+import "reflect-metadata"
 
-server.listen(PORT, () => console.log(`Server on port ${PORT}`));
+AppDataSource.initialize()
+.then( () => {
+
+    console.log("Conexión a la base de datos establecida")
+    server.listen(config.PORT, () => console.log(`Server on port ${config.PORT}`));    
+})
+.catch((error) => {
+    console.log("Error al conectar a la base de datos")
+    console.log(error)
+})
+
+

@@ -12,7 +12,6 @@ export interface UserLoginDTO {
     password: string;
 }
 
-//dto para no devolver toda la informacion solo parte
 export interface UserDTO{
     id: number;
     name: string;
