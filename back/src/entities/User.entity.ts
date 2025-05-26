@@ -1,5 +1,6 @@
-import { Column, CreateDateColumn, Entity, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn, JoinColumn } from "typeorm"
+import { Column, CreateDateColumn, Entity, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn, JoinColumn, OneToMany } from "typeorm"
 import { Credential } from "./Credential.entity"
+import { Appointment } from "./Appointment.entity"
 
 @Entity("users")
 export class User {
@@ -7,7 +8,7 @@ export class User {
     id: number
     @Column({type:'varchar', length:100, nullable:false})
     name: string
-    @Column({type:'varchar', length:100, nullable:false, unique:true})
+    @Column({type:'varchar', length:100, nullable:false, unique:false})
     email: string
     @Column({type:'date', nullable:false})
     birthdate: Date
@@ -17,6 +18,9 @@ export class User {
     @OneToOne(() => Credential, {cascade: true})
     @JoinColumn()
     credentials: Credential
+
+    @OneToMany(() => Appointment, appointment => appointment.user)
+    appointments: Appointment[]
 
     @CreateDateColumn()
     createdAt?: Date

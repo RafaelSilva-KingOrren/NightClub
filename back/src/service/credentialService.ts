@@ -1,4 +1,5 @@
 import { credentialModel } from "../config/data-source";
+import { EntityManager } from "typeorm";
 import { Credential } from "../entities/Credential.entity";
 
 
@@ -16,26 +17,26 @@ export const checkUserExist = async (username: string): Promise<void> => {
     if(usernameFound) throw Error(`El usuario ${username} ya existe, intente con otro`)
 }
 
-export const checkUserCredentials = async (username:string, password:string) => {
-    const usernameFound: Credential | null = await credentialModel.findOne({where: {username}})
+export const checkUserCredentials = async (username:string, password:string): Promise<Credential> => {
+    const credentialFound: Credential | null = await credentialModel.findOne({where: {username}})
     
     const cryptPassword = await crypPass(password)
-    if(usernameFound?.password === cryptPassword) return usernameFound.id
+    if(credentialFound?.password === cryptPassword) return credentialFound
     else throw Error("Las credenciales no son correctas")
 
 } 
 
-export const getCredentialService = async (username: string, password: string):Promise<Credential> => {
+export const getCredentialService = async (entityManager: EntityManager,username: string, password: string):Promise<Credential> => {
     await checkUserExist(username)
 
     const cryptPassword = await crypPass(password)
-    const newCredential =  credentialModel.create({
+    const newCredential =  entityManager.create(Credential,{
         username,
         password: cryptPassword
     })
 
-    const credentialSave = await credentialModel.save(newCredential)
-    return credentialSave
+    return await entityManager.save(newCredential)
+    
 }
 
 

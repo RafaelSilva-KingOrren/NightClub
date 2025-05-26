@@ -3,7 +3,6 @@ import { config } from "./envs";
 import { User } from "../entities/User.entity";
 import { Credential } from "../entities/Credential.entity";
 
-
 export const AppDataSource = new DataSource ({
     type: "postgres",
     host: config.DB_HOST,
@@ -19,4 +18,6 @@ export const AppDataSource = new DataSource ({
 
 export const userModel: Repository<User> = AppDataSource.getRepository(User)
 export const credentialModel: Repository<Credential> = AppDataSource.getRepository(Credential)
+
+
 

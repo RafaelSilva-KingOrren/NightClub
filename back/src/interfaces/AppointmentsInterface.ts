@@ -11,3 +11,8 @@ export enum Status{
     cancelled = "cancelled"
 }
 
+export interface IAppointmentValidationResponse {
+    isValid: boolean;
+    message: string;
+}
+

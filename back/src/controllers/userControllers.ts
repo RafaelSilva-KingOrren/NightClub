@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { UserRegisterDTO, UserLoginDTO, UserDTO } from "../dtos/UserDTO";
-import { getUserByIdService, getUserService, registerUserService } from "../service/userService";
+import { getUserByIdService, getUserService, registerUserService, loginUserService } from "../service/userService";
 import { User } from "../entities/User.entity";
 import { checkUserExist } from "../service/credentialService";
 
@@ -10,11 +10,12 @@ export const getUsersController = async (req: Request, res: Response): Promise<v
        const users: UserDTO[] = await getUserService() 
        res.status(200).json({
            msg:"Obtener todos los usuarios",
-           data: users 
+           data: users
+          
         })
     }catch(error){
        res.status(500).json({
-           msg: "ocurrio un error",
+           msg: "No se pudo obtener la lista de usuarios",
            error:error
         })
     }
@@ -29,8 +30,8 @@ export const getUserByIdController = async (req: Request<{ id:string }>, res: Re
            data: userFound
         })
     }catch(error){
-       res.status(500).json({
-           msg: "ocurrio un error",
+       res.status(404).json({
+           msg: `Usuario con id ${req.params.id} no encontrado`,
            error:error
         })
     }
@@ -49,7 +50,7 @@ export const registerUserController = async (req: Request< unknown, unknown, Use
     });
   } catch (error) {
     res.status(400).json({
-      msg: "Ocurrió un error al registrar el usuario",
+      msg: "Ocurrió un error al registrar el usuario, el usuario ya existe o el dni es duplicado",
       error: error instanceof Error ? error.message : "Error desconocido",
     });
   }
@@ -57,15 +58,16 @@ export const registerUserController = async (req: Request< unknown, unknown, Use
 
 export const loginUserController = async (req: Request< unknown, unknown, UserLoginDTO >, res: Response): Promise<void> =>{
     try{
-    //    await loginUserService(req.body)
+       const user: User|null = await loginUserService(req.body)
        res.status(200).json({
-           msg:"Iniciar sesion",
-           data: req.body
+           msg:`Log in exitoso, bienvenido ${user?.name}`,
+           login: true,
+           user
         })
     }catch(error){
-       res.status(500).json({
-           msg: "ocurrio un error",
-           error:error
+       res.status(400).json({
+           msg: "ocurrio un error al iniciar sesión",
+           error: error instanceof Error ? error.message : "El usuario no existe"
         })
     }
 }
