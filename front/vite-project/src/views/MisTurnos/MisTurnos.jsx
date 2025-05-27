@@ -1,10 +1,23 @@
-import { useState } from "react"
-import myAppointments from "../../helpers/myAppointments"
+import { useEffect, useState } from "react"
 import Styles from "./MisTurnos.module.css"
 import Turno from "../../components/Turno/turno"
+import axios from "axios"
 
 export default function MisTurnos() {
-    const [turnos, setTurnos] = useState(myAppointments)
+    const [turnos, setTurnos] = useState([])
+
+useEffect(() => {
+
+    
+    axios.get("http://localhost:3000/appointments")
+    .then(({data}) => {
+        setTurnos(data.data)
+    })
+    .catch((error) => {
+        console.log(error)
+    })
+}, [])
+
     return (
      <div className={Styles.contenedor}>
         <div className={Styles.contenedorH1}>

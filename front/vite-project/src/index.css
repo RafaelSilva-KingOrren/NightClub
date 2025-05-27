@@ -1,0 +1,41 @@
+/* index.css */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #2E1F1F; /* Café oscuro */
+  color: #FFFFFF;            /* Letras blancas */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Opcional: estilo para inputs y botones */
+input, textarea, select {
+  background-color: #3B2A2A;
+  color: #FFFFFF;
+  border: 1px solid #555;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+button {
+  background-color: #5A3E3E;
+  color: #FFFFFF;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background-color: #6E4B4B;
+}
+
+/* Estilo para links */
+a {
+  color: #FFDDC1;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
