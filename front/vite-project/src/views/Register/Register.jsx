@@ -3,6 +3,7 @@ import {useFormik} from "formik";
 import { registerFormValidate } from "../../helpers/registerFormValidate";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { Link } from "react-router-dom";
 
 export default function Register() {
 
@@ -107,6 +108,7 @@ const formik = useFormik({
                         className={styles.formInput}
                         type="text"
                         name="nDni"
+                        placeholder="Ingrese su nDni"
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
                         value={formik.values.nDni}
@@ -122,7 +124,7 @@ const formik = useFormik({
                         className={styles.formInput}
                         type="text"
                         name="username"
-                        placeholder="Nombre de usuario"
+                        placeholder="Crea un username"
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
                         value={formik.values.username}
@@ -163,6 +165,8 @@ const formik = useFormik({
                 >
                     Enviar
                 </button>
+                <br/>
+                <label>¿Ya tienes una cuenta? <Link to={'/login'}>Inicia sesión</Link></label>
         </form>
     )
 }

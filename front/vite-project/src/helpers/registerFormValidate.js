@@ -49,5 +49,43 @@ export const registerFormValidate = (input) => {
     }
 
 return errors
+    }
+
+    const isTimeValid = (time) => {
+        const [hours, minutes] = time.split(':').map(Number);
+        const totalMinutes = hours * 60 + minutes;
+        const startTime = 4 * 60;
+        const endTime = 13 * 60;
+        return totalMinutes >= startTime && totalMinutes < endTime;
+    }
+
+    export const dateTimeValidates = (input) => {
+        const errors = {}
+        const {date,time} = input;
+        const selectedDateTime = new Date(`${date} T${time}`);
+        const now = new Date();
+        const twentyFourHoursLater = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+
+        if(!date) {
+            errors.date = "La fecha es requerida";
+        }else if(selectedDateTime < now){
+            errors.date = "No puede ser una fecha pasada";
+        }else if(selectedDateTime > twentyFourHoursLater){
+            errors.date = "La fecha debe ser dentro de 24 horas";
+        }else if (
+            selectedDateTime.getDay() === 0 ||
+            selectedDateTime.getDay() === 6
+        ){
+            errors.date = "No puede ser en fines de semana";
+        }
+
+        if(!time) {
+            errors.time = "La hora es requerida";
+        }else if(!isTimeValid(time)){
+            errors.time = " La hora no es valida";
+        }
+
+        return errors;
+
 
     }

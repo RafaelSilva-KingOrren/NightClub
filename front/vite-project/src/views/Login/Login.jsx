@@ -3,6 +3,7 @@ import { useFormik } from "formik";
 import { loginFormValidate } from "../../helpers/loginFormValidate";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { Link } from "react-router-dom";
 
 export default function Login() {
 
@@ -12,7 +13,7 @@ const formik = useFormik({
         password: '',
     },
     initialErrors: {
-        email: 'se requiere el username',
+        username: 'se requiere el username',
         password: 'se requiere el password'
     },
     validate: loginFormValidate,
@@ -20,6 +21,7 @@ const formik = useFormik({
         axios.post("http://localhost:3000/users/login", values)
         .then( (res) => {
             if(res.status === 200){
+                 localStorage.setItem('user', JSON.stringify(res.data.user))
                  Swal.fire({
                     icon:'success',
                     title: 'Usuario logeado con éxito',
@@ -88,6 +90,10 @@ const formik = useFormik({
                         >
                             Enviar
                         </button>
+                        <br/>
+                        <label>
+                            ¿No tienes cuenta? <Link to="/register">Regístrate</Link>
+                        </label>
                 </form>
     )
 }

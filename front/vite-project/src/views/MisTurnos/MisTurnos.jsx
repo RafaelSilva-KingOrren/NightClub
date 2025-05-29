@@ -3,20 +3,18 @@ import Styles from "./MisTurnos.module.css"
 import Turno from "../../components/Turno/turno"
 import axios from "axios"
 
-export default function MisTurnos() {
+export default function MisTurnos({userId}) {
     const [turnos, setTurnos] = useState([])
 
 useEffect(() => {
-
-    
-    axios.get("http://localhost:3000/appointments")
+    axios.get(`http://localhost:3000/users/${userId}`)
     .then(({data}) => {
-        setTurnos(data.data)
+        setTurnos(data.data.appointments)
     })
     .catch((error) => {
         console.log(error)
     })
-}, [])
+}, [userId])
 
     return (
      <div className={Styles.contenedor}>
