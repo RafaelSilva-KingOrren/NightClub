@@ -21,12 +21,13 @@ useEffect(() => {
 }else {
     setTurnos(JSON.parse(localStorage.getItem('appointments')))
 }
+// eslint-disable-next-line react-hooks/exhaustive-deps
 }, [userId])
 
     return (
      <div className={Styles.contenedor}>
         <div className={Styles.contenedorH1}>
-            <h1>Mis turnos</h1>
+            <h1>Fiestas programadas</h1>
         </div>
 
         <div className={Styles.contenedorTurns}>  

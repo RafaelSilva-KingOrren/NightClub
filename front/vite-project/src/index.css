@@ -39,3 +39,131 @@ a {
 a:hover {
   text-decoration: underline;
 }
+
+/* Estilos base existentes */
+:root {
+  --primary-color: #00ff9c;
+  --background-color: #10101a;
+  --text-color: #ffffff;
+  --error-color: #ff4444;
+  --success-color: #00ff9c;
+  --border-radius: 8px;
+  --transition-speed: 0.3s;
+}
+
+/* Estilos personalizados para SweetAlert2 */
+.swal2-popup {
+  background: rgba(16, 16, 24, 0.95) !important;
+  border: 1px solid rgba(0, 255, 156, 0.2) !important;
+  box-shadow: 0 0 30px rgba(0, 255, 156, 0.1) !important;
+  border-radius: 15px !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.swal2-title {
+  color: var(--primary-color) !important;
+  font-size: 1.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 2px !important;
+  text-shadow: 0 0 10px rgba(0, 255, 156, 0.3) !important;
+}
+
+.swal2-html-container {
+  color: var(--text-color) !important;
+  font-size: 1.1rem !important;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.2) !important;
+}
+
+.swal2-icon.swal2-success {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+  background-color: var(--primary-color) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 156, 0.5) !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(0, 255, 156, 0.3) !important;
+}
+
+.swal2-icon.swal2-error {
+  border-color: var(--error-color) !important;
+  color: var(--error-color) !important;
+}
+
+.swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+  background-color: var(--error-color) !important;
+  box-shadow: 0 0 10px rgba(255, 68, 68, 0.5) !important;
+}
+
+.swal2-icon.swal2-warning {
+  border-color: #ff9c00 !important;
+  color: #ff9c00 !important;
+}
+
+.swal2-icon.swal2-info {
+  border-color: #00a8ff !important;
+  color: #00a8ff !important;
+}
+
+.swal2-confirm.swal2-styled {
+  background: rgba(0, 255, 156, 0.1) !important;
+  border: 2px solid var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  padding: 0.8rem 2rem !important;
+  font-size: 1.1rem !important;
+  border-radius: 50px !important;
+  transition: all 0.3s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  box-shadow: none !important;
+}
+
+.swal2-confirm.swal2-styled:hover {
+  background: rgba(0, 255, 156, 0.2) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 156, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+.swal2-cancel.swal2-styled {
+  background: rgba(255, 68, 68, 0.1) !important;
+  border: 2px solid var(--error-color) !important;
+  color: var(--error-color) !important;
+  padding: 0.8rem 2rem !important;
+  font-size: 1.1rem !important;
+  border-radius: 50px !important;
+  transition: all 0.3s ease !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  box-shadow: none !important;
+}
+
+.swal2-cancel.swal2-styled:hover {
+  background: rgba(255, 68, 68, 0.2) !important;
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Animación personalizada para la aparición del modal */
+.swal2-show {
+  animation: swal2-show 0.3s ease-out !important;
+}
+
+@keyframes swal2-show {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Estilo para el fondo del modal */
+.swal2-backdrop-show {
+  background: rgba(16, 16, 24, 0.8) !important;
+  backdrop-filter: blur(5px) !important;
+}

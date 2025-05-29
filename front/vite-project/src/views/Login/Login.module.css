@@ -1,0 +1,131 @@
+.formContainer {
+  composes: form-container from '../../assets/styles.css';
+  position: relative;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(9, 255, 222, 0.2);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%
+  );
+}
+
+.formContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(0, 255, 156, 0.1), rgba(9, 255, 222, 0.1));
+  pointer-events: none;
+}
+
+.formTitle {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 156, 0.5);
+  position: relative;
+}
+
+.formTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+}
+
+.formGroup {
+  composes: form-group from '../../assets/styles.css';
+}
+
+.formLabel {
+  composes: form-label from '../../assets/styles.css';
+}
+
+.formInput {
+  composes: form-input from '../../assets/styles.css';
+}
+
+.formButton {
+  composes: button from '../../assets/styles.css';
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.errorLabel {
+  composes: error-message from '../../assets/styles.css';
+}
+
+.registerLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.registerLink span {
+  color: var(--text-color);
+  font-size: 1rem;
+  text-shadow: 0 0 5px rgba(9, 255, 222, 0.3);
+}
+
+.registerLink a {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+  color: rgb(112, 255, 236);
+  background: transparent;
+  border: 2px solid #00ff9c;
+  border-radius: 50px;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.registerLink a::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, #00ff9c, #006dff, #00ff9c);
+  animation: moveGlow 6s linear infinite;
+  filter: blur(30px);
+  z-index: -2;
+}
+
+.registerLink a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 255, 128, 0.2);
+  border-radius: 50px;
+  z-index: -1;
+}
+
+@keyframes moveGlow {
+  0% {
+    transform: rotate(0deg) translate(0, 0);
+  }
+  50% {
+    transform: rotate(180deg) translate(75px, 75px);
+  }
+  100% {
+    transform: rotate(360deg) translate(0, 0);
+  }
+}
+
+

@@ -1,6 +1,6 @@
 import { AppointmentRegisterDTO } from "../dtos/AppointmentsDTO"
 import { Appointment } from "../entities/Appointment.entity"
-import { Status,  } from "../interfaces/AppointmentsInterface"
+import { Status } from "../interfaces/AppointmentsInterface"
 import { getUserByIdService } from "./userService"
 import { appointmentRepository } from "../repository/appointModelRepo"
 import { CustomError } from "../utils/customError"
@@ -55,6 +55,7 @@ export const registerAppointmentService = async (appointment: AppointmentRegiste
     const newAppointment = appointmentRepository.create({
         date: appointment.date,
         time: appointment.time,
+        status: Status.active,
         user: {
             id: appointment.userId
         }
@@ -67,6 +68,7 @@ export const registerAppointmentService = async (appointment: AppointmentRegiste
         appointment: savedAppointment
     }
 }
+
 export const cancelAppointmentService = async (id: number): Promise<void> => {
     const appointmentFound = await appointmentRepository.findOne({where:{id}})
     if(!appointmentFound) throw new Error ( `El turno con id: ${id}, no existe o no fue encontrado`)

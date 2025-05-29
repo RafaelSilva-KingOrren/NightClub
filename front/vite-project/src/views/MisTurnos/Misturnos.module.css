@@ -1,0 +1,270 @@
+.contenedor {
+  composes: container from '../../assets/styles.css';
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+  min-height: calc(100vh - 60px);
+}
+
+.contenedorH1 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.contenedorH1 h1 {
+  font-size: 3rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 255, 156, 1) 0%,
+    rgba(0, 255, 156, 0.8) 50%,
+    rgba(0, 255, 156, 0.4) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 0 0 20px rgba(0, 255, 156, 0.5);
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from {
+    filter: drop-shadow(0 0 10px rgba(0, 255, 156, 0.5));
+  }
+  to {
+    filter: drop-shadow(0 0 20px rgba(0, 255, 156, 0.8));
+  }
+}
+
+.contenedorTurns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.appointmentCard {
+  background: rgba(16, 16, 24, 0.95);
+  border: 1px solid rgba(9, 255, 222, 0.2);
+  border-radius: 15px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 0 30px rgba(0, 255, 156, 0.1);
+}
+
+.appointmentCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 156, 0.3),
+    transparent
+  );
+}
+
+.appointmentCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 30px rgba(0, 255, 156, 0.2);
+}
+
+.appointmentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(9, 255, 222, 0.2);
+}
+
+.appointmentHeader h3 {
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.statusActive, .statusInactive {
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.statusActive {
+  background: rgba(0, 255, 156, 0.1);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.statusInactive {
+  background: rgba(255, 68, 68, 0.1);
+  color: var(--error-color);
+  border: 1px solid var(--error-color);
+}
+
+.appointmentDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.appointmentDetails p {
+  margin: 0;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.appointmentDetails strong {
+  color: var(--primary-color);
+}
+
+.appointmentDetails span {
+  color: var(--text-color);
+  background: rgba(16, 16, 24, 0.8);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(9, 255, 222, 0.2);
+}
+
+.cancelButton {
+  background: transparent;
+  border: 2px solid var(--error-color);
+  color: var(--error-color);
+  padding: 0.8rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cancelButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 68, 68, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.cancelButton:hover {
+  background: rgba(255, 68, 68, 0.1);
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+}
+
+.cancelButton:hover::before {
+  left: 100%;
+}
+
+.cancelButton.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(128, 128, 128, 0.1);
+  border-color: rgba(128, 128, 128, 0.3);
+  color: rgba(128, 128, 128, 0.6);
+}
+
+.noAppointments {
+  text-align: center;
+  padding: 3rem;
+  background: rgba(16, 16, 24, 0.95);
+  border-radius: 15px;
+  border: 1px solid rgba(9, 255, 222, 0.2);
+  max-width: 600px;
+  margin: 2rem auto;
+}
+
+.noAppointments h2 {
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.noAppointments p {
+  color: var(--text-color);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.scheduleButton {
+  display: inline-block;
+  background: rgba(0, 255, 156, 0.1);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.scheduleButton:hover {
+  background: rgba(0, 255, 156, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 156, 0.4);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .contenedorH1 h1 {
+    font-size: 2rem;
+  }
+
+  .contenedorTurns {
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+  }
+
+  .appointmentCard {
+    padding: 1rem;
+  }
+
+  .appointmentHeader h3 {
+    font-size: 1.2rem;
+  }
+
+  .appointmentDetails p {
+    font-size: 1rem;
+  }
+
+  .statusActive, .statusInactive {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+

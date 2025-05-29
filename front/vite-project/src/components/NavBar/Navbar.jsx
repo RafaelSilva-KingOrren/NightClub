@@ -1,9 +1,8 @@
-import { Link, useNavigate } from "react-router-dom"
-import Styles from "./Navbar.module.css"
+import { NavLink } from "react-router-dom"
+import styles from "./Navbar.module.css"
 import Swal from "sweetalert2"
 
-const  NavBar = ({setUser, setDataFromBack}) =>{
-    const navigate = useNavigate()
+const NavBar = ({setUser, setDataFromBack}) => {
     const handleLogout = () => {
         localStorage.removeItem('user')
         localStorage.removeItem('appointments')
@@ -11,25 +10,65 @@ const  NavBar = ({setUser, setDataFromBack}) =>{
             icon: 'warning',
             title: 'Sesión cerrada',
         });
-        setUser(false)
+        setUser(null)
         setDataFromBack(false)
-        navigate('/Login')
     }
+
+    const isAuthenticated = !!localStorage.getItem('user')
+
     return (
-        <> 
-        <div className={Styles.navBarContenedor}> 
-            <nav className={Styles.navBar}>
-                <ul>
-                    <li> <Link to="/"> Home </Link> </li>
-                    <li> <Link to="/AgendarTurno"> Agendar turno </Link> </li>
-                    <li> <Link to="/MyTurns"> Mis turnos </Link> </li>
-                    <li> <Link to="/Register"> Registro </Link> </li>
-                    <li> <Link to="/Login"> Iniciar sesión </Link> </li>
-                    <li onClick={handleLogout}> Cerrar sesión</li>
-                </ul>
-            </nav>
+        <div className={styles.navBarContenedor}> 
+            <div className={styles.navBarWrapper}>
+                <nav className={styles.navBar}>
+                    <ul>
+                        <li>
+                            <NavLink 
+                                to="/" 
+                                className={({ isActive }) => 
+                                    isActive ? `${styles.navLink} ${styles.active}` : styles.navLink
+                                }
+                            >
+                                Home
+                            </NavLink>
+                        </li>
+                        {isAuthenticated ? (
+                            <>
+                                <li>
+                                    <NavLink 
+                                        to="/agendarturno"
+                                        className={({ isActive }) => 
+                                            isActive ? `${styles.navLink} ${styles.active}` : styles.navLink
+                                        }
+                                    >
+                                        Agendar fiesta
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink 
+                                        to="/myturns"
+                                        className={({ isActive }) => 
+                                            isActive ? `${styles.navLink} ${styles.active}` : styles.navLink
+                                        }
+                                    >
+                                        Fiestas programadas
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <button onClick={handleLogout} className={styles.logoutButton}>
+                                        Cerrar sesión
+                                    </button>
+                                </li>
+                            </>
+                        ) : (
+                            <>
+                                <li> <NavLink to="/Register"> Registro </NavLink> </li>
+                                <li> <NavLink to="/Login"> Iniciar sesión </NavLink> </li>
+                            </>
+                        )}
+                    </ul>
+                </nav>
+            </div>
         </div>    
-        </>
     )
 }
 

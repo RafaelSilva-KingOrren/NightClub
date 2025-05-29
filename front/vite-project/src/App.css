@@ -1,0 +1,107 @@
+/* Reset y estilos base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #00ff9c;
+  --background-color: #10101a;
+  --text-color: #ffffff;
+  --error-color: #ff4444;
+  --success-color: #00ff9c;
+  --border-radius: 8px;
+  --transition-speed: 0.3s;
+  --max-width: 1200px;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  margin: 0;
+  width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+header {
+  background: rgba(16, 16, 24, 0.95);
+  border-bottom: 1px solid rgba(0, 255, 156, 0.2);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  width: 100%;
+}
+
+header > nav {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Estilos para botones gas */
+.button-gas {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  color: var(--primary-color);
+  background: rgba(0, 255, 156, 0.1);
+  border: 2px solid var(--primary-color);
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.button-gas:hover {
+  background: rgba(0, 255, 156, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 156, 0.4);
+  transform: translateY(-2px);
+}
+
+.button-gas:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Estilos para textos */
+.text-box {
+  background: rgba(16, 16, 24, 0.7);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(0, 255, 156, 0.2);
+  margin: 1rem 0;
+}
+
+@media (max-width: 768px) {
+  main, header > nav {
+    padding: 0 1rem;
+  }
+}

@@ -10,60 +10,67 @@ import { useEffect, useState } from 'react'
 import NotFound from './components/NotFound/NotFound'
 import AgendarTurno from './views/AgendarTurno/AgendarTurno'
 
-
 function App() {
-  
   const location = useLocation();
   const navigate = useNavigate();
   const [isNotFound, setNotFound] = useState(false);
-  const [user, setUser] = useState(false);
-  const [dataFromBack, setDataFromBack] = useState(false)
+  const [user, setUser] = useState(null);
+  const [dataFromBack, setDataFromBack] = useState(false);
 
-useEffect(() => {
-  const validRoutes = ["/", "/MyTurns", "/Register", "/Login", "/agendarturno"];
-  if (validRoutes.includes(location.pathname)) setNotFound(true);
-  else setNotFound(false);
+  useEffect(() => {
+    const validRoutes = ["/", "/myturns", "/register", "/login", "/agendarturno"];
+    setNotFound(!validRoutes.includes(location.pathname.toLowerCase()));
 
-const userJSON = localStorage.getItem('user')
-const user = JSON.parse(userJSON)
-if(user) setUser(user.id)
+    const userJSON = localStorage.getItem('user');
+    const userData = JSON.parse(userJSON);
+    
+    if (userData) {
+      setUser(userData.id);
+    } else {
+      setUser(null);
+    }
 
-
-   if(!user && location.pathname !== '/Login' && location.pathname !== '/Register') navigate('/Login');
-   if(user && location.pathname === '/Login' || user && location.pathname === '/Register') navigate('/');
-
-},[location.pathname, user, navigate]);
+    if (!userData) {
+      if (!['/login', '/register'].includes(location.pathname.toLowerCase())) {
+        navigate('/login');
+      }
+    } else {
+      if (['/login', '/register'].includes(location.pathname.toLowerCase())) {
+        navigate('/');
+      }
+    }
+  }, [location.pathname, navigate]);
 
   return (
     <>
-      {!user ?  (
+      {!user ? (
         <main>
           <Routes>
-                <Route path="/Register" element={<Register />} />
-                <Route path="/Login"    element={<Login />}    />
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="*" element={<Login />} />
           </Routes>
         </main>
       ) : (
         <>
           {!isNotFound && (
             <header>
-              <span>LOGO</span>
               <NavBar setUser={setUser} setDataFromBack={setDataFromBack}/>
             </header>
           )}
           <main>
-              <Routes>
-                  <Route path=    "/"    element={<Home />}     />
-                  <Route path="/MyTurns" element={<MyTurns userId={user} dataFromBack={{dataFromBack, setDataFromBack}} />}  />
-                  <Route path="/AgendarTurno"    element={<AgendarTurno setDataFromBack={setDataFromBack}/>}   />
-                  <Route path=   "*"     element={<NotFound />} />
-              </Routes>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/myturns" element={<MyTurns userId={user} dataFromBack={{dataFromBack, setDataFromBack}} />} />
+              <Route path="/agendarturno" element={<AgendarTurno setDataFromBack={setDataFromBack}/>} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
           </main>
         </>
       )}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
 

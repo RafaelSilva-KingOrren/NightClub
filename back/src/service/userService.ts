@@ -23,6 +23,11 @@ export const getUserByIdService = async (id: number): Promise<UserDTO | undefine
 }
 
 export const registerUserService = async (user: UserRegisterDTO): Promise<User> => {
+   // Check if nDni already exists
+   const existingUser = await userModel.findOne({ where: { nDni: user.nDni } });
+   if (existingUser) {
+       throw new Error(`El DNI ${user.nDni} ya está registrado en el sistema`);
+   }
 
    const resultadoTransacción = await AppDataSource.transaction(async (entityManager) => {
         const credentialId: Credential = await getCredentialService(entityManager, user.username, user.password)

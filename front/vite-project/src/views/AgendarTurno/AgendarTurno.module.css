@@ -1,0 +1,252 @@
+.container {
+  min-height: calc(100vh - 60px);
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: rgba(16, 16, 24, 0.95);
+  border-radius: 15px;
+  border: 1px solid rgba(9, 255, 222, 0.2);
+  box-shadow: 0 0 30px rgba(0, 255, 156, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 156, 0.3),
+    transparent
+  );
+}
+
+.title {
+  font-size: 3rem;
+  color: transparent;
+  text-align: center;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 255, 156, 1) 0%,
+    rgba(0, 255, 156, 0.8) 50%,
+    rgba(0, 255, 156, 0.4) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  position: relative;
+  text-shadow: 0 0 20px rgba(0, 255, 156, 0.5);
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+.title::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0.7;
+  transform: translateY(2px);
+}
+
+@keyframes glowPulse {
+  from {
+    filter: drop-shadow(0 0 10px rgba(0, 255, 156, 0.5));
+  }
+  to {
+    filter: drop-shadow(0 0 20px rgba(0, 255, 156, 0.8));
+  }
+}
+
+.infoSection {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.infoButton {
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.infoButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 156, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.infoButton:hover {
+  background: rgba(0, 255, 156, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 156, 0.3);
+  text-decoration: none;
+}
+
+.infoButton:hover::before {
+  left: 100%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  position: relative;
+}
+
+.formLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.75rem;
+  background: rgba(16, 16, 24, 0.8);
+  border: 1px solid rgba(9, 255, 222, 0.2);
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.formInput:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 10px rgba(0, 255, 156, 0.2);
+}
+
+.inputError {
+  border-color: var(--error-color);
+  animation: shake 0.5s linear;
+}
+
+.errorMessage {
+  color: var(--error-color);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--error-color);
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* Estilos específicos para inputs de fecha y hora */
+input[type="date"].formInput,
+input[type="time"].formInput {
+  font-family: inherit;
+  color: var(--text-color);
+}
+
+.submitButton {
+  background: rgba(0, 255, 156, 0.1);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  font-size: 1.1rem;
+  padding: 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.submitButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 255, 156, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.submitButton:not(:disabled):hover {
+  background: rgba(0, 255, 156, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 156, 0.4);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.submitButton:not(:disabled):hover::before {
+  left: 100%;
+}
+
+.submitButton:disabled {
+  background: rgba(128, 128, 128, 0.1);
+  border-color: rgba(128, 128, 128, 0.3);
+  color: rgba(128, 128, 128, 0.6);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin: 1rem;
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+
+  .formLabel {
+    font-size: 1rem;
+  }
+
+  .submitButton {
+    font-size: 1rem;
+    padding: 0.8rem;
+  }
+}
+
+

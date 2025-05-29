@@ -4,23 +4,18 @@ import axios from "axios"
 import Styles from "./AgendarTurno.module.css"
 import { dateTimeValidates } from "../../helpers/registerFormValidate"
 
-export default function AgendarTurno(setDataFromBack){
+export default function AgendarTurno({setDataFromBack}){
 
     const formik = useFormik({
         initialValues: {
             date: '',
             time: ''
         },
-        initialErrors: {
-            date: 'se requiere la fecha',
-            time: 'se requiere la hora'
-        },
         validate: dateTimeValidates,
         onSubmit:(values) => {
-
             const userJSON = localStorage.getItem('user')
             const user = JSON.parse(userJSON)
-            const schedule ={
+            const schedule = {
                 ...values,
                 userId: user.id
             }
@@ -29,7 +24,7 @@ export default function AgendarTurno(setDataFromBack){
                 if(res.status === 201){
                     Swal.fire({
                         icon: 'success',
-                        title: 'Fiesta agendada con exito'
+                        title: 'Fiesta agendada con éxito'
                     })
                 }
                 setDataFromBack(false)
@@ -37,20 +32,40 @@ export default function AgendarTurno(setDataFromBack){
             .catch((error) => {
                 Swal.fire({
                     icon: 'error',
-                    title: `${error.response.data.error}`,
-                    text: 'Error al agendar la fiesta',
+                    title: 'Error al agendar la fiesta',
+                    text: error.response.data.message || 'No se puede agendar en fines de semana'
                 })
             })
         }
     })
 
+    const showValidationInfo = () => {
+        Swal.fire({
+            icon: 'info',
+            title: 'Información de horarios',
+            html: `
+                <div style="text-align: left">
+                    <p>✓ Las reservas deben hacerse con al menos 24 horas de anticipación</p>
+                    <p>✓ Solo se permiten reservas de lunes a viernes</p>
+                    <p>✓ Horario disponible: 4:00 AM - 1:00 PM</p>
+                </div>
+            `
+        });
+    };
+
     return (
-        <div>
-            <h1>Agendar turno</h1>
-            <form onSubmit={formik.handleSubmit}>
-                <div>
-                    <label htmlFor="date"> Fecha: </label>
+        <div className={Styles.container}>
+            <h1 className={Styles.title} data-text="Agendar Fiesta">Agendar Fiesta</h1>
+            <div className={Styles.infoSection}>
+                <button type="button" className={Styles.infoButton} onClick={showValidationInfo}>
+                    Ver horarios disponibles
+                </button>
+            </div>
+            <form className={Styles.form} onSubmit={formik.handleSubmit}>
+                <div className={Styles.formGroup}>
+                    <label className={Styles.formLabel} htmlFor="date">Fecha:</label>
                     <input
+                        className={`${Styles.formInput} ${formik.touched.date && formik.errors.date ? Styles.inputError : ''}`}
                         id="date"
                         name="date"
                         type="date"
@@ -59,10 +74,14 @@ export default function AgendarTurno(setDataFromBack){
                         onBlur={formik.handleBlur}
                         value={formik.values.date}
                     />
+                    {formik.touched.date && formik.errors.date && (
+                        <div className={Styles.errorMessage}>{formik.errors.date}</div>
+                    )}
                 </div>    
-                <div>
-                    <label htmlFor="time"> Hora: </label>
+                <div className={Styles.formGroup}>
+                    <label className={Styles.formLabel} htmlFor="time">Hora:</label>
                     <input
+                        className={`${Styles.formInput} ${formik.touched.time && formik.errors.time ? Styles.inputError : ''}`}
                         id="time"
                         name="time"
                         type="time"
@@ -70,18 +89,21 @@ export default function AgendarTurno(setDataFromBack){
                         onBlur={formik.handleBlur}
                         value={formik.values.time}
                     />
+                    {formik.touched.time && formik.errors.time && (
+                        <div className={Styles.errorMessage}>{formik.errors.time}</div>
+                    )}
                 </div>
 
                 <button 
-                type="submit"
-                disabled={Object.keys(formik.errors).length > 0}
+                    className={Styles.submitButton}
+                    type="submit"
+                    disabled={!formik.isValid || !formik.dirty}
                 >
-                    Agendar turno
+                    {!formik.dirty ? 'Selecciona fecha y hora' : 
+                     !formik.isValid ? 'Corrige los errores' : 
+                     'Agendar fiesta'}
                 </button>
-                </form>
-                </div>
-
-
+            </form>
+        </div>
     );
-
 }
