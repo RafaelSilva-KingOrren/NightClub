@@ -4,7 +4,7 @@ import axios from "axios"
 import Styles from "./AgendarTurno.module.css"
 import { dateTimeValidates } from "../../helpers/registerFormValidate"
 
-export default function AgendarTurno(){
+export default function AgendarTurno(setDataFromBack){
 
     const formik = useFormik({
         initialValues: {
@@ -32,6 +32,7 @@ export default function AgendarTurno(){
                         title: 'Fiesta agendada con exito'
                     })
                 }
+                setDataFromBack(false)
             })
             .catch((error) => {
                 Swal.fire({

@@ -17,9 +17,9 @@ function App() {
   const navigate = useNavigate();
   const [isNotFound, setNotFound] = useState(false);
   const [user, setUser] = useState(false);
+  const [dataFromBack, setDataFromBack] = useState(false)
 
 useEffect(() => {
-
   const validRoutes = ["/", "/MyTurns", "/Register", "/Login", "/agendarturno"];
   if (validRoutes.includes(location.pathname)) setNotFound(true);
   else setNotFound(false);
@@ -32,7 +32,7 @@ if(user) setUser(user.id)
    if(!user && location.pathname !== '/Login' && location.pathname !== '/Register') navigate('/Login');
    if(user && location.pathname === '/Login' || user && location.pathname === '/Register') navigate('/');
 
-},[location.pathname, user, navigate])
+},[location.pathname, user, navigate]);
 
   return (
     <>
@@ -48,14 +48,14 @@ if(user) setUser(user.id)
           {!isNotFound && (
             <header>
               <span>LOGO</span>
-              <NavBar setUser={setUser} />
+              <NavBar setUser={setUser} setDataFromBack={setDataFromBack}/>
             </header>
           )}
           <main>
               <Routes>
                   <Route path=    "/"    element={<Home />}     />
-                  <Route path="/MyTurns" element={<MyTurns userId={user} />}  />
-                  <Route path="/AgendarTurno"    element={<AgendarTurno />}   />
+                  <Route path="/MyTurns" element={<MyTurns userId={user} dataFromBack={{dataFromBack, setDataFromBack}} />}  />
+                  <Route path="/AgendarTurno"    element={<AgendarTurno setDataFromBack={setDataFromBack}/>}   />
                   <Route path=   "*"     element={<NotFound />} />
               </Routes>
           </main>

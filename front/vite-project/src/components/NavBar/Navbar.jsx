@@ -2,15 +2,17 @@ import { Link, useNavigate } from "react-router-dom"
 import Styles from "./Navbar.module.css"
 import Swal from "sweetalert2"
 
-const  NavBar = ({setUser}) =>{
+const  NavBar = ({setUser, setDataFromBack}) =>{
     const navigate = useNavigate()
     const handleLogout = () => {
         localStorage.removeItem('user')
+        localStorage.removeItem('appointments')
         Swal.fire({
             icon: 'warning',
             title: 'Sesión cerrada',
         });
         setUser(false)
+        setDataFromBack(false)
         navigate('/Login')
     }
     return (

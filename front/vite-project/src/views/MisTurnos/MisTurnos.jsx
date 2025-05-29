@@ -2,18 +2,25 @@ import { useEffect, useState } from "react"
 import Styles from "./MisTurnos.module.css"
 import Turno from "../../components/Turno/turno"
 import axios from "axios"
+import NoHayTurnos from "./NoHayTurnos"
 
-export default function MisTurnos({userId}) {
-    const [turnos, setTurnos] = useState([])
+export default function MisTurnos({userId, dataFromBack}) {
+    const [turnos, setTurnos] = useState([])  
 
 useEffect(() => {
+    if(!dataFromBack.dataFromBack) {
     axios.get(`http://localhost:3000/users/${userId}`)
     .then(({data}) => {
-        setTurnos(data.data.appointments)
+        localStorage.setItem('appointments', JSON.stringify(data.data.appointments))
+        setTurnos(JSON.parse(localStorage.getItem('appointments')))
+        dataFromBack.setDataFromBack(true)
     })
     .catch((error) => {
         console.log(error)
     })
+}else {
+    setTurnos(JSON.parse(localStorage.getItem('appointments')))
+}
 }, [userId])
 
     return (
@@ -31,8 +38,10 @@ useEffect(() => {
                         date={turno.date}
                         time={turno.time}
                         status={turno.status}
+                        setDataFromBack={dataFromBack.setDataFromBack}
+                        turnos={{turnos,setTurnos}}
                     />
-                )) : (<h1>No tienes turnos</h1>)
+                )) : (<NoHayTurnos/>)
             }
         </div>
      </div>
