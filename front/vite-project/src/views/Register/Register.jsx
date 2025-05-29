@@ -20,13 +20,11 @@ export default function Register() {
         validate: registerFormValidate,
         onSubmit: async (values) => {
             try {
-                console.log('Enviando datos:', values); // Para depuración
                 const dataToSend = {
                     ...values,
-                    nDni: parseInt(values.nDni, 10) // Convert nDni to number
+                    nDni: parseInt(values.nDni, 10)
                 };
                 const response = await axios.post("http://localhost:3000/users/register", dataToSend);
-                console.log('Respuesta del servidor:', response); // Para depuración
 
                 if(response.status === 200 || response.status === 201){
                     Swal.fire({
@@ -39,37 +37,17 @@ export default function Register() {
                     });
                 }
             } catch (error) {
-                console.error('Error completo:', error); // Para depuración
+                const errorMessage = error.response?.data?.msg || 'Error desconocido';
                 
-                const errorMessage = error.response?.data?.error || '';
-                
-                if(errorMessage.includes('username')){
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'El usuario ya existe',
-                        text: errorMessage
-                    });
-                } else if(errorMessage.includes('nDni')){
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'El DNI ya está registrado',
-                        text: 'Este número de DNI ya está asociado a otra cuenta'
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error en el registro',
-                        text: errorMessage || 'Hubo un error al procesar tu registro. Por favor, intenta nuevamente.',
-                        footer: 'Si el problema persiste, contacta al soporte técnico'
-                    });
-                }
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error en el registro',
+                    text: errorMessage,
+                    confirmButtonText: 'Entendido'
+                });
             }
         }
     });
-
-    // Para depuración
-    console.log('Valores actuales:', formik.values);
-    console.log('Errores actuales:', formik.errors);
 
     return (
         <form className={styles.formContainer} onSubmit={formik.handleSubmit}>
